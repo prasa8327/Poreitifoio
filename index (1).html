@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prasanta Barman | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #1a1208;
+      --cream: #f5f0e8;
+      --warm: #e8dfc8;
+      --gold: #c49a3c;
+      --rust: #b85c38;
+      --sage: #6b7c5a;
+      --shadow: rgba(26,18,8,0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(245,240,232,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(196,154,60,0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      color: var(--gold);
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--rust); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: 'PB';
+      position: absolute;
+      right: -0.05em;
+      bottom: -0.15em;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(16rem, 30vw, 28rem);
+      color: rgba(196,154,60,0.07);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-text { z-index: 1; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 1.2rem;
+      padding-left: 2.5rem;
+      position: relative;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 50%;
+      width: 1.8rem; height: 1px;
+      background: var(--rust);
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-name span { color: var(--gold); }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #5a4e3a;
+      max-width: 38ch;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      background: var(--ink);
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 2px solid var(--ink);
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      margin-left: 1rem;
+    }
+    .btn-outline:hover {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .hero-card {
+      justify-self: end;
+      z-index: 1;
+      background: var(--ink);
+      color: var(--cream);
+      padding: 3rem;
+      max-width: 340px;
+      width: 100%;
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border: 1px solid var(--gold);
+      z-index: -1;
+    }
+
+    .hero-card-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-card-item {
+      border-bottom: 1px solid rgba(245,240,232,0.1);
+      padding: 0.9rem 0;
+    }
+
+    .hero-card-item:last-child { border-bottom: none; }
+
+    .hero-card-item-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.4);
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-card-item-value {
+      font-size: 0.95rem;
+      font-weight: 400;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    section {
+      padding: 6rem 4rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .section-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 900;
+      color: rgba(196,154,60,0.15);
+      line-height: 1;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--warm); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--rust);
+      border-left: 3px solid var(--gold);
+      padding-left: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .about-body {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: #4a3f2e;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .stat-box {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 1.8rem;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.6);
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--cream); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .skill-card {
+      border: 1px solid rgba(26,18,8,0.12);
+      padding: 2rem;
+      position: relative;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px var(--shadow);
+    }
+
+    .skill-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .skill-desc {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: #6a5c44;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rust);
+      border: 1px solid var(--rust);
+      padding: 0.2rem 0.6rem;
+    }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--ink); color: var(--cream); }
+
+    #education .section-title { color: var(--cream); }
+    #education .section-num { color: rgba(196,154,60,0.2); }
+
+    .edu-timeline { position: relative; padding-left: 2rem; }
+
+    .edu-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: rgba(196,154,60,0.3);
+    }
+
+    .edu-item {
+      position: relative;
+      padding: 2rem 0 2rem 2.5rem;
+      border-bottom: 1px solid rgba(245,240,232,0.08);
+    }
+
+    .edu-item::before {
+      content: '';
+      position: absolute;
+      left: -5px; top: 2.6rem;
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .edu-year {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-degree {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-inst {
+      font-size: 0.9rem;
+      color: rgba(245,240,232,0.55);
+    }
+
+    .edu-detail {
+      margin-top: 0.8rem;
+      display: inline-block;
+      font-size: 0.78rem;
+      background: rgba(196,154,60,0.15);
+      color: var(--gold);
+      padding: 0.25rem 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--warm); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .contact-info-body {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #5a4e3a;
+      margin-bottom: 2rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-detail-icon {
+      width: 36px; height: 36px;
+      background: var(--ink);
+      color: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* ── FORM ── */
+    .form-card {
+      background: #fff;
+      padding: 3rem;
+      box-shadow: 0 4px 32px var(--shadow);
+    }
+
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-subtitle {
+      font-size: 0.85rem;
+      color: #8a7a62;
+      margin-bottom: 2rem;
+    }
+
+    .form-group { margin-bottom: 1.4rem; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8a7a62;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: var(--cream);
+      border: 1px solid rgba(26,18,8,0.15);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--ink);
+      color: var(--cream);
+      border: 2px solid var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .submit-btn:hover {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .form-success-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+    .form-success-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--sage);
+    }
+
+    .form-success-text { font-size: 0.9rem; color: #6a5c44; }
+
+    /* ── SUBMISSIONS TABLE ── */
+    #submissions-section {
+      padding: 3rem 4rem 6rem;
+      background: var(--cream);
+      display: none;
+    }
+
+    .submissions-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .submissions-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .submissions-table th {
+      background: var(--ink);
+      color: var(--gold);
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+    }
+
+    .submissions-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid rgba(26,18,8,0.08);
+      vertical-align: top;
+    }
+
+    .submissions-table tr:hover td { background: var(--warm); }
+
+    .clear-btn {
+      margin-top: 1rem;
+      padding: 0.6rem 1.4rem;
+      background: var(--rust);
+      color: #fff;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(245,240,232,0.4);
+      text-align: center;
+      padding: 2rem 4rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+    }
+
+    footer span { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; gap: 3rem; }
+      .hero-card { justify-self: stretch; max-width: 100%; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      #submissions-section { padding: 2rem 1.5rem 4rem; }
+    }
+
+    @media (max-width: 600px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">PB.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text fade-up">
+    <span class="hero-eyebrow">Portfolio</span>
+    <h1 class="hero-name">Prasanta<br><span>Barman</span></h1>
+    <p class="hero-desc">
+      A dedicated B.A. Multidisciplinary student with a passion for learning, technology, and creating meaningful connections.
+    </p>
+    <a href="#contact" class="btn">Get In Touch</a>
+    <a href="#about" class="btn btn-outline">Learn More</a>
+  </div>
+  <div class="hero-card fade-up" style="transition-delay:0.2s">
+    <div class="hero-card-label">Quick Info</div>
+    <div class="hero-card-item">
+      <div class="hero-card-item-label">Roll Number</div>
+      <div class="hero-card-item-value">24AG0884</div>
+    </div>
+    <div class="hero-card-item">
+      <div class="hero-card-item-label">Semester</div>
+      <div class="hero-card-item-value">4th Semester</div>
+    </div>
+    <div class="hero-card-item">
+      <div class="hero-card-item-label">Course</div>
+      <div class="hero-card-item-value">B.A. Multidisciplinary</div>
+    </div>
+    <div class="hero-card-item">
+      <div class="hero-card-item-label">Institution</div>
+      <div class="hero-card-item-value">Surya Sen Mahavidyalaya</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header fade-up">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About Me</h2>
+  </div>
+  <div class="about-grid">
+    <div class="fade-up">
+      <p class="about-quote">"Knowledge is the bridge between where you are and where you want to be."</p>
+      <p class="about-body">
+        Hello! I'm Prasanta Barman, currently pursuing my B.A. Multidisciplinary degree at Surya Sen Mahavidyalaya. I am in my 4th semester and continuously expanding my academic and technical horizons.<br><br>
+        Alongside my core studies, I have completed a Diploma in Computer Application (DCA), giving me a strong foundation in Basic Computer Application. I believe in the power of combining traditional education with modern technical skills.
+      </p>
+    </div>
+    <div class="about-stats fade-up" style="transition-delay:0.15s">
+      <div class="stat-box">
+        <div class="stat-num">4th</div>
+        <div class="stat-label">Current Semester</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">DCA</div>
+        <div class="stat-label">Technical Diploma</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">B.A.</div>
+        <div class="stat-label">Multidisciplinary</div>
+      </div>
+      <div class="stat-box" style="background:var(--gold); color:var(--ink);">
+        <div class="stat-num" style="color:var(--ink);">2024</div>
+        <div class="stat-label" style="color:rgba(26,18,8,0.6);">Enrollment Year</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-up">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Skills & Expertise</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card fade-up">
+      <div class="skill-icon">💻</div>
+      <div class="skill-name">Basic Computer Application</div>
+      <p class="skill-desc">Proficient in fundamental computer operations, file management, and essential software usage gained through DCA training.</p>
+      <span class="skill-tag">DCA Certified</span>
+    </div>
+    <div class="skill-card fade-up" style="transition-delay:0.1s">
+      <div class="skill-icon">📄</div>
+      <div class="skill-name">MS Office Suite</div>
+      <p class="skill-desc">Capable of working with Word, Excel, and PowerPoint for creating documents, spreadsheets, and presentations.</p>
+      <span class="skill-tag">Productive</span>
+    </div>
+    <div class="skill-card fade-up" style="transition-delay:0.2s">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">Internet & Digital Literacy</div>
+      <p class="skill-desc">Skilled in navigating the internet, online research, email communication, and safe digital practices.</p>
+      <span class="skill-tag">Digital</span>
+    </div>
+    <div class="skill-card fade-up" style="transition-delay:0.05s">
+      <div class="skill-icon">📚</div>
+      <div class="skill-name">Multidisciplinary Studies</div>
+      <p class="skill-desc">Broad academic exposure spanning multiple subjects, fostering adaptable thinking and cross-disciplinary understanding.</p>
+      <span class="skill-tag">Academic</span>
+    </div>
+    <div class="skill-card fade-up" style="transition-delay:0.15s">
+      <div class="skill-icon">🔎</div>
+      <div class="skill-name">Research & Analysis</div>
+      <p class="skill-desc">Ability to gather, evaluate, and synthesize information from various sources for academic and practical purposes.</p>
+      <span class="skill-tag">Analytical</span>
+    </div>
+    <div class="skill-card fade-up" style="transition-delay:0.25s">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-name">Communication</div>
+      <p class="skill-desc">Strong interpersonal and written communication skills developed through academic projects and collaborative work.</p>
+      <span class="skill-tag">Soft Skills</span>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header fade-up">
+    <span class="section-num" style="color:rgba(196,154,60,0.2)">03</span>
+    <h2 class="section-title">Education</h2>
+  </div>
+  <div class="edu-timeline">
+    <div class="edu-item fade-up">
+      <div class="edu-year">2024 – Present</div>
+      <div class="edu-degree">B.A. Multidisciplinary</div>
+      <div class="edu-inst">Surya Sen Mahavidyalaya</div>
+      <span class="edu-detail">Roll No: 24AG0884 &nbsp;|&nbsp; 4th Semester</span>
+    </div>
+    <div class="edu-item fade-up" style="transition-delay:0.15s">
+      <div class="edu-year">Completed</div>
+      <div class="edu-degree">Diploma in Computer Application (DCA)</div>
+      <div class="edu-inst">Technical Institute</div>
+      <span class="edu-detail">Basic Computer Application</span>
+    </div>
+    <div class="edu-item fade-up" style="transition-delay:0.3s">
+      <div class="edu-year">Prior</div>
+      <div class="edu-degree">Higher Secondary (Class XII)</div>
+      <div class="edu-inst">West Bengal Board</div>
+      <span class="edu-detail">Pre-University Foundation</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header fade-up">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Contact Me</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="fade-up">
+      <h3 class="contact-info-title">Let's Connect</h3>
+      <p class="contact-info-body">
+        Whether you want to collaborate, ask a question, or simply say hello — I'd love to hear from you. Fill in the form and I'll get back to you as soon as possible.
+      </p>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <span>West Bengal, India</span>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">🎓</div>
+        <span>Surya Sen Mahavidyalaya</span>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📋</div>
+        <span>Roll No: 24AG0884</span>
+      </div>
+    </div>
+
+    <div class="form-card fade-up" style="transition-delay:0.15s">
+      <div id="form-wrap">
+        <div class="form-title">Send a Message</div>
+        <div class="form-subtitle">All fields are required. Your message will be saved.</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="Rahul" />
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Das" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="rahul@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="What's this about?" />
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message / Information</label>
+          <textarea id="message" rows="5" placeholder="Write your message here..."></textarea>
+        </div>
+
+        <button class="submit-btn" onclick="submitForm()">Send Message →</button>
+      </div>
+
+      <div class="form-success" id="form-success">
+        <div class="form-success-icon">✅</div>
+        <div class="form-success-title">Message Received!</div>
+        <p class="form-success-text">Thank you for reaching out. Your message has been saved successfully. Prasanta will get back to you soon!</p>
+        <br>
+        <button class="submit-btn" onclick="resetForm()" style="margin-top:1rem;">Send Another →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBMISSIONS TABLE -->
+<section id="submissions-section">
+  <div class="submissions-title">📬 Received Messages</div>
+  <p style="font-size:0.85rem;color:#8a7a62;margin-bottom:1.5rem;">All visitor messages submitted via the contact form are listed below. Data is stored locally in your browser.</p>
+  <div style="overflow-x:auto;">
+    <table class="submissions-table" id="submissions-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Subject</th>
+          <th>Message</th>
+          <th>Date & Time</th>
+        </tr>
+      </thead>
+      <tbody id="submissions-body"></tbody>
+    </table>
+  </div>
+  <button class="clear-btn" onclick="clearSubmissions()">🗑 Clear All Messages</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2024 <span>Prasanta Barman</span> &nbsp;·&nbsp; B.A. Multidisciplinary &nbsp;·&nbsp; Surya Sen Mahavidyalaya</p>
+  <p style="margin-top:0.5rem;font-size:0.7rem;">Roll No: 24AG0884 &nbsp;·&nbsp; Designed with care</p>
+</footer>
+
+<script>
+  // ── SCROLL ANIMATIONS ──
+  const faders = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  faders.forEach(el => observer.observe(el));
+
+  // Trigger hero immediately
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.hero .fade-up').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 100);
+    });
+  });
+
+  // ── FORM LOGIC ──
+  function submitForm() {
+    const fname   = document.getElementById('fname').value.trim();
+    const lname   = document.getElementById('lname').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (!fname || !lname || !email || !subject || !message) {
+      alert('⚠️ Please fill in all fields before submitting.');
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      alert('⚠️ Please enter a valid email address.');
+      return;
+    }
+
+    const submission = {
+      name: fname + ' ' + lname,
+      email, subject, message,
+      time: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+    };
+
+    // Save to localStorage
+    const existing = JSON.parse(localStorage.getItem('pb_submissions') || '[]');
+    existing.push(submission);
+    localStorage.setItem('pb_submissions', JSON.stringify(existing));
+
+    // Show success
+    document.getElementById('form-wrap').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+
+    // Refresh table
+    renderSubmissions();
+  }
+
+  function resetForm() {
+    ['fname','lname','email','subject','message'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('form-wrap').style.display = 'block';
+    document.getElementById('form-success').style.display = 'none';
+  }
+
+  function renderSubmissions() {
+    const data = JSON.parse(localStorage.getItem('pb_submissions') || '[]');
+    const section = document.getElementById('submissions-section');
+    const tbody = document.getElementById('submissions-body');
+
+    if (data.length === 0) {
+      section.style.display = 'none';
+      return;
+    }
+
+    section.style.display = 'block';
+    tbody.innerHTML = data.map((d, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td><strong>${d.name}</strong></td>
+        <td>${d.email}</td>
+        <td>${d.subject}</td>
+        <td>${d.message}</td>
+        <td style="white-space:nowrap;font-size:0.78rem;color:#8a7a62">${d.time}</td>
+      </tr>
+    `).join('');
+  }
+
+  function clearSubmissions() {
+    if (confirm('Are you sure you want to delete all messages?')) {
+      localStorage.removeItem('pb_submissions');
+      document.getElementById('submissions-section').style.display = 'none';
+    }
+  }
+
+  // Load on start
+  renderSubmissions();
+</script>
+</body>
+</html>
